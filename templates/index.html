@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 
-{% block title %}Home - PhotoMark{% endblock %}
+{% block title %}Home - TechGizmo{% endblock %}
 
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
 {% endblock %}
 
 {% block content %}
-<!-- Hero Section - Full Width -->
+<!-- Hero Section -->
 <section class="hero-section">
     <div class="hero-content">
-        <h1 class="hero-title">Capture Moments,<br>Share Stories</h1>
-        <p class="hero-subtitle">Discover beautiful photography and share your own visual stories with our community of creatives on PhotoMark.</p>
+        <h1 class="hero-title">Explore Gadgets,<br>Share Your Insights</h1>
+        <p class="hero-subtitle">Discover the latest tech gadgets and share your own reviews and experiences with our growing community of tech enthusiasts.</p>
         {% if not current_user.is_authenticated %}
             <div class="hero-cta">
                 <a href="{{ url_for('register') }}" class="btn-primary btn-hero">Get Started</a>
@@ -19,29 +19,16 @@
             </div>
         {% else %}
             <div class="hero-cta">
-                <a href="{{ url_for('create_post') }}" class="btn-primary btn-hero">Create Your Post</a>
+                <a href="{{ url_for('create_post') }}" class="btn-primary btn-hero">Write a Review</a>
             </div>
         {% endif %}
     </div>
-    <div class="hero-stats">
-        <div class="stat-item">
-            <span class="stat-number">{{ posts|length }}</span>
-            <span class="stat-label">Posts</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-number"><i class="fas fa-camera-retro"></i></span>
-            <span class="stat-label">PhotoMark</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-number"><i class="fas fa-star"></i></span>
-            <span class="stat-label">Community</span>
-        </div>
-    </div>
 </section>
 
+<!-- Search Section -->
 <div class="search-section">
     <form method="GET" action="{{ url_for('index') }}" class="search-form">
-        <input type="text" name="search" placeholder="Search posts by title or content..." 
+        <input type="text" name="search" placeholder="Search reviews by title or content..." 
                value="{{ search_query }}" class="search-input">
         <button type="submit" class="search-button">
             <i class="fas fa-search"></i> Search
@@ -52,6 +39,7 @@
     </form>
 </div>
 
+<!-- Posts Grid -->
 <div class="posts-grid">
     {% if posts %}
         {% for post in posts %}
@@ -64,6 +52,14 @@
                 {% endif %}
                 <div class="post-content">
                     <h2><a href="{{ url_for('view_post', post_id=post.id) }}">{{ post.title }}</a></h2>
+                    
+                    {% if post.brand %}
+                        <p class="post-brand"><strong>Brand:</strong> {{ post.brand }}</p>
+                    {% endif %}
+                    {% if post.rating %}
+                        <p class="post-rating"><strong>Rating:</strong> {{ post.rating }} / 5</p>
+                    {% endif %}
+
                     <p class="post-meta">
                         By <strong>{{ post.author.username }}</strong> • 
                         {{ post.created_at.strftime('%B %d, %Y at %I:%M %p') }}
@@ -71,13 +67,13 @@
                     <p class="post-excerpt">{{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}</p>
                     <div class="post-footer">
                         <a href="{{ url_for('view_post', post_id=post.id) }}" class="read-more">
-                            Read More <i class="fas fa-arrow-right"></i>
+                            Read Full Review <i class="fas fa-arrow-right"></i>
                         </a>
                         {% if current_user.is_authenticated and current_user.id == post.user_id %}
                             <div class="post-actions">
                                 <a href="{{ url_for('edit_post', post_id=post.id) }}" class="edit-link">Edit</a>
                                 <form method="POST" action="{{ url_for('delete_post', post_id=post.id) }}" 
-                                      onsubmit="return confirm('Are you sure you want to delete this post?');" 
+                                      onsubmit="return confirm('Are you sure you want to delete this review?');" 
                                       style="display: inline;">
                                     <button type="submit" class="delete-link">Delete</button>
                                 </form>
@@ -89,12 +85,11 @@
         {% endfor %}
     {% else %}
         <div class="no-posts">
-            <p>{% if search_query %}No posts found matching your search.{% else %}No posts yet. Be the first to create one!{% endif %}</p>
+            <p>{% if search_query %}No reviews found matching your search.{% else %}No reviews yet. Be the first to post a review!{% endif %}</p>
             {% if current_user.is_authenticated and not search_query %}
-                <a href="{{ url_for('create_post') }}" class="btn-primary">Create Your First Post</a>
+                <a href="{{ url_for('create_post') }}" class="btn-primary">Write Your First Review</a>
             {% endif %}
         </div>
     {% endif %}
 </div>
 {% endblock %}
-

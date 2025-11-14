@@ -1,104 +1,140 @@
-/* Login and Register Pages - Minimalist Auth Design */
-
+/* ===== Auth Container ===== */
 .auth-container {
+    min-height: calc(100vh - var(--nav-height) - 200px);
     display: flex;
-    justify-content: center;
     align-items: center;
-    min-height: 60vh;
-    padding: 2rem 0;
-    animation: fadeIn 0.6s ease;
+    justify-content: center;
+    padding: var(--space-xl) var(--space-md);
 }
 
+/* ===== Auth Card ===== */
 .auth-card {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 0;
-    padding: 3rem;
     width: 100%;
-    max-width: 480px;
-    box-shadow: 0 4px 24px var(--shadow-sm);
-    transition: all 0.3s ease;
+    max-width: 440px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border);
+
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-lg);
+    animation: fadeInUp 0.4s ease;
 }
 
-.auth-card:hover {
-    box-shadow: 0 8px 32px var(--shadow-md);
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .auth-card h1 {
-    margin-bottom: 0.5rem;
-    text-align: center;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 2rem;
+    font-size: 1.875rem;
+    font-weight: 600;
     color: var(--text-primary);
-    letter-spacing: -0.5px;
+    margin-bottom: var(--space-lg);
+    text-align: center;
+    letter-spacing: -0.01em;
 }
 
+/* ===== Auth Form ===== */
 .auth-form {
     display: flex;
     flex-direction: column;
-    margin-top: 2rem;
+    gap: var(--space-md);
 }
 
-.form-group {
-    margin-bottom: 1.75rem;
+.auth-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
 }
 
-.form-group label {
-    display: block;
-    margin-bottom: 0.625rem;
+.auth-form label {
+    font-size: 0.875rem;
+    font-weight: 500;
     color: var(--text-primary);
-    font-weight: 600;
-    font-size: 0.95rem;
-    font-family: 'Poppins', sans-serif;
+    margin-bottom: 0;
 }
 
-.form-group input {
+.auth-form input {
     width: 100%;
-    padding: 1rem 1.25rem;
-    border: 2px solid var(--border-color);
-    border-radius: 0;
-    font-size: 1rem;
-    font-family: 'Poppins', sans-serif;
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+    font-family: inherit;
     background-color: var(--bg-primary);
+    border: 1px solid var(--border);
     color: var(--text-primary);
-    transition: all 0.3s ease;
+    transition: var(--transition);
 }
 
-.form-group input:focus {
+.auth-form input:focus {
     outline: none;
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 3px rgba(42, 42, 42, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.form-group input::placeholder {
-    color: var(--text-muted);
+.auth-form input::placeholder {
+    color: var(--text-tertiary);
 }
 
+/* Input States */
+.auth-form input:hover {
+    border-color: var(--text-tertiary);
+}
+
+.auth-form input:disabled {
+    background-color: var(--bg-secondary);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ===== Submit Button ===== */
 .auth-form .btn-primary {
     width: 100%;
-    margin-top: 0.5rem;
-    padding: 1rem;
+    padding: 0.875rem 1.5rem;
     font-size: 1rem;
     font-weight: 600;
-    border-radius: 0;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: var(--space-sm);
 }
 
+.auth-form .btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.auth-form .btn-primary:active {
+    transform: translateY(0);
+}
+
+.auth-form .btn-primary:disabled {
+    background-color: var(--text-tertiary);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== Auth Link ===== */
 .auth-link {
     text-align: center;
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border-color);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border);
+    font-size: 0.9375rem;
     color: var(--text-secondary);
-    font-size: 0.95rem;
 }
 
 .auth-link a {
-    color: var(--accent-color);
-    text-decoration: none;
-    font-weight: 600;
-    transition: color 0.3s ease;
-    margin-left: 0.5rem;
+    color: var(--accent);
+    font-weight: 500;
+    transition: var(--transition);
 }
 
 .auth-link a:hover {
@@ -106,14 +142,173 @@
     text-decoration: underline;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .auth-card {
-        padding: 2rem 1.5rem;
-        border-radius: 0;
-    }
+/* ===== Form Validation Styles ===== */
+.auth-form input:invalid:not(:placeholder-shown) {
+    border-color: #dc2626;
+}
 
-    .auth-card h1 {
-        font-size: 1.75rem;
+.auth-form input:valid:not(:placeholder-shown) {
+    border-color: #10b981;
+}
+
+/* ===== Password Strength Indicator (Optional) ===== */
+.password-strength {
+    height: 4px;
+    background-color: var(--bg-tertiary);
+    border-radius: 2px;
+    margin-top: var(--space-xs);
+    overflow: hidden;
+}
+
+.password-strength-bar {
+    height: 100%;
+    width: 0;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.password-strength-bar.weak {
+    width: 33%;
+    background-color: #dc2626;
+}
+
+.password-strength-bar.medium {
+    width: 66%;
+    background-color: #f59e0b;
+}
+
+.password-strength-bar.strong {
+    width: 100%;
+    background-color: #10b981;
+}
+
+/* ===== Helper Text ===== */
+.helper-text {
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+    margin-top: 0.25rem;
+}
+
+.error-text {
+    font-size: 0.8125rem;
+    color: #dc2626;
+    margin-top: 0.25rem;
+}
+
+[data-theme="dark"] .error-text {
+    color: #fca5a5;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 480px) {
+    .auth-container {
+        padding: var(--space-lg) var(--space-md);
     }
+    
+    .auth-card {
+        padding: var(--space-lg);
+        box-shadow: none;
+        border: none;
+        background-color: transparent;
+    }
+    
+    .auth-card h1 {
+        font-size: 1.5rem;
+    }
+    
+    .auth-form input {
+        padding: 0.75rem 0.875rem;
+        font-size: 1rem; /* Prevents zoom on iOS */
+    }
+    
+    .auth-form .btn-primary {
+        padding: 0.875rem;
+    }
+}
+
+/* ===== Loading State ===== */
+.auth-form.loading .btn-primary {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+}
+
+.auth-form.loading .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== Divider (for OAuth options) ===== */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: var(--space-lg) 0;
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border);
+}
+
+.auth-divider span {
+    padding: 0 var(--space-sm);
+}
+
+/* ===== Remember Me Checkbox ===== */
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-top: calc(-1 * var(--space-xs));
+}
+
+.remember-me input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+}
+
+.remember-me label {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    cursor: pointer;
+    margin: 0;
+}
+
+/* ===== Forgot Password Link ===== */
+.forgot-password {
+    text-align: right;
+    margin-top: calc(-1 * var(--space-xs));
+}
+
+.forgot-password a {
+    font-size: 0.875rem;
+    color: var(--accent);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.forgot-password a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
 }

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Profile - PhotoMark{% endblock %}
+{% block title %}Profile - TechGizmo{% endblock %}
 
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
@@ -18,7 +18,7 @@
             <div class="profile-stats">
                 <div class="profile-stat">
                     <span class="stat-value">{{ total_posts }}</span>
-                    <span class="stat-label">Posts</span>
+                    <span class="stat-label">Reviews</span>
                 </div>
             </div>
         </div>
@@ -26,7 +26,7 @@
 </div>
 
 <div class="profile-section">
-    <h2 class="section-title">My Posts</h2>
+    <h2 class="section-title">My Gadget Reviews</h2>
     
     {% if posts %}
         <div class="posts-grid">
@@ -42,20 +42,26 @@
                     {% endif %}
                     <div class="post-content">
                         <h2><a href="{{ url_for('view_post', post_id=post.id) }}">{{ post.title }}</a></h2>
+                        {% if post.brand %}
+                            <p class="post-brand"><strong>Brand:</strong> {{ post.brand }}</p>
+                        {% endif %}
+                        {% if post.rating %}
+                            <p class="post-rating"><strong>Rating:</strong> {{ post.rating }} / 5</p>
+                        {% endif %}
                         <p class="post-meta">
                             <i class="fas fa-calendar"></i> {{ post.created_at.strftime('%B %d, %Y') }}
                         </p>
                         <p class="post-excerpt">{{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}</p>
                         <div class="post-footer">
                             <a href="{{ url_for('view_post', post_id=post.id) }}" class="read-more">
-                                Read More <i class="fas fa-arrow-right"></i>
+                                Read Full Review <i class="fas fa-arrow-right"></i>
                             </a>
                             <div class="post-actions">
                                 <a href="{{ url_for('edit_post', post_id=post.id) }}" class="edit-link" title="Edit">
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <form method="POST" action="{{ url_for('delete_post', post_id=post.id) }}" 
-                                      onsubmit="return confirm('Are you sure you want to delete this post?');" 
+                                      onsubmit="return confirm('Are you sure you want to delete this review?');" 
                                       style="display: inline;">
                                     <button type="submit" class="delete-link" title="Delete">
                                         <i class="fas fa-trash"></i>
@@ -69,12 +75,10 @@
         </div>
     {% else %}
         <div class="no-posts">
-            <i class="fas fa-camera"></i>
-            <p>You haven't created any posts yet.</p>
-            <a href="{{ url_for('create_post') }}" class="btn-primary">Create Your First Post</a>
+            <i class="fas fa-laptop"></i>
+            <p>You haven't written any gadget reviews yet.</p>
+            <a href="{{ url_for('create_post') }}" class="btn-primary">Write Your First Review</a>
         </div>
     {% endif %}
 </div>
 {% endblock %}
-
-
